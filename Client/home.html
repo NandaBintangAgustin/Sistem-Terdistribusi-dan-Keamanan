@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bengkel AutoCare</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Icons & Remix Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.5.0/remixicon.min.css">
+
+  <style>
+/* ========== RESET & GLOBAL ========== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #f3f4f6;
+  color: #0f172a;
+}
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-soft: #e5efff;
+  --text-main: #0f172a;
+  --text-muted: #6b7280;
+  --card-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+  --radius-lg: 18px;
+  --radius-full: 999px;
+}
+
+/* Layout Utilities */
+.min-h-screen { min-height: 100vh; }
+.max-w-7xl { max-width: 1120px; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+.py-20 { padding-top: 5rem; padding-bottom: 5rem; }
+
+/* Basic Typography */
+.text-center { text-align: center; }
+.text-4xl { font-size: 2.25rem; line-height: 1.1; }
+.font-bold { font-weight: 700; }
+.text-xl { font-size: 1.25rem; }
+.text-lg { font-size: 1.125rem; }
+.text-gray-900 { color: var(--text-main); }
+.text-gray-600 { color: var(--text-muted); }
+
+.mb-3 { margin-bottom: .75rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-8 { margin-bottom: 2rem; }
+.mb-12 { margin-bottom: 3rem; }
+
+/* Flex + Grid */
+.flex { display: flex; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.space-x-4 > * + * { margin-left: 1rem; }
+
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: 1fr; }
+.gap-8 { gap: 2rem; }
+
+/* Responsive grid */
+@media (min-width: 768px) {
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Background Helpers */
+.bg-white { background-color: #ffffff; }
+.bg-gray-50 { background-color: #f9fafb; }
+.bg-gradient-to-br.from-blue-50.to-blue-100 {
+  background: linear-gradient(135deg, #e5f0ff, #edf5ff);
+}
+
+/* ================= HEADER ================= */
+header {
+  position: sticky;
+  top: 0;
+  background: white;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.09);
+  z-index: 50;
+}
+
+header .logo-circle {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
+}
+
+/* ================= BUTTONS ================= */
+button {
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 0.6rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* Primary Button */
+.bg-blue-600 {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.35);
+}
+
+.bg-blue-600:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+/* Secondary text button */
+.text-blue-600 {
+  background: transparent;
+  color: var(--primary);
+}
+
+.text-blue-600:hover {
+  background: rgba(37, 99, 235, 0.08);
+}
+
+/* White Outline CTA */
+.border-white {
+  border: 2px solid white;
+  background: transparent;
+  color: white;
+}
+
+.border-white:hover {
+  background: white;
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+/* ================= HERO ================= */
+.hero-area {
+  background: linear-gradient(180deg, #e5f0ff 0%, #f5f7ff 50%, #ffffff 100%);
+  padding: 6rem 0;
+}
+
+.hero-area h2 {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.hero-area p {
+  color: var(--text-muted);
+}
+
+.hero-area button {
+  padding: 0.9rem 2.6rem;
+  font-size: 1rem;
+}
+
+/* ================= FITUR ================= */
+.feature-card {
+  background: white;
+  padding: 2rem 1.5rem;
+  border-radius: 18px;
+  box-shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
+  transition: 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.15);
+}
+
+.feature-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 1rem auto;
+  font-size: 1.8rem;
+}
+
+/* Colors for icons */
+.blue { background: #e5efff; color: #2563eb; }
+.green { background: #e8fbe9; color: #16a34a; }
+.purple { background: #f3e8ff; color: #7c3aed; }
+.yellow { background: #fef9c3; color: #ca8a04; }
+.red { background: #fee2e2; color: #dc2626; }
+.indigo { background: #e0e7ff; color: #4f46e5; }
+
+/* ================= ROLE CARDS ================= */
+.role-card {
+  background: white;
+  padding: 2rem 1.5rem;
+  border-radius: 22px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.05);
+  transition: 0.25s ease;
+}
+
+.role-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.12);
+  border-color: #2563eb;
+}
+
+.role-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+}
+
+/* ================= CTA SECTION ================= */
+.cta-section {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  padding: 5rem 1rem;
+  color: white;
+  text-align: center;
+}
+
+.cta-section h3 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+
+.cta-section p {
+  color: #dbeafe;
+  margin-bottom: 2rem;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background: #020617;
+  padding: 1.6rem 0;
+  color: #94a3b8;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-icon {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  background: #2563eb;
+  color: white;
+  border-radius: 999px;
+  align-items: center;
+  justify-content: center;
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center">
+        <div class="logo-circle"><i class="ri-tools-line"></i></div>
+        <h1 style="margin-left: 10px;">Bengkel AutoCare</h1>
+      </div>
+
+      <div class="flex space-x-4">
+        <a href="login.php" class="text-blue-600" style="padding:.6rem 1rem; border-radius:999px; font-weight:600;">Masuk</a>
+        <a href="register.php" class="bg-blue-600" style="padding:.6rem 1rem; border-radius:999px; color:white;">Daftar</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero-area text-center">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="mb-6">Sistem Manajemen Bengkel</h2>
+      <p class="text-xl mb-8">Kelola servis kendaraan, pelanggan, teknisi, dan transaksi dengan mudah dan efisien</p>
+
+      <a href="register.php" class="bg-blue-600" style="padding:.9rem 2.6rem; border-radius:999px; color:white; text-decoration:none;">Mulai Sekarang</a>
+    </div>
+  </section>
+
+  <!-- FITUR -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <h3 class="text-3xl font-bold mb-4">Fitur Lengkap</h3>
+        <p class="text-gray-600">Semua yang Anda butuhkan untuk mengelola bengkel</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div class="feature-card text-center">
+          <div class="feature-icon blue"><i class="ri-user-line"></i></div>
+          <h4 class="text-xl font-bold mb-2">Kelola Pelanggan</h4>
+          <p>Manajemen data pelanggan lengkap dengan riwayat servis</p>
+        </div>
+
+        <div class="feature-card text-center">
+          <div class="feature-icon green"><i class="ri-user-settings-line"></i></div>
+          <h4 class="text-xl font-bold mb-2">Manajemen Teknisi</h4>
+          <p>Kelola teknisi berdasarkan spesialisasi dan jadwal kerja</p>
+        </div>
+
+        <div class="feature-card text-center">
+          <div class="feature-icon purple"><i class="ri-car-line"></i></div>
+          <h4 class="text-xl font-bold mb-2">Database Kendaraan</h4>
+          <p>Simpan data kendaraan pelanggan dengan detail lengkap</p>
+        </div>
+
+        <div class="feature-card text-center">
+          <div class="feature-icon yellow"><i class="ri-tools-line"></i></div>
+          <h4 class="text-xl font-bold mb-2">Tracking Servis</h4>
+          <p>Monitor status servis dari mulai hingga selesai</p>
+        </div>
+
+        <div class="feature-card text-center">
+          <div class="feature-icon red"><i class="ri-money-dollar-circle-line"></i></div>
+          <h4 class="text-xl font-bold mb-2">Manajemen Transaksi</h4>
+          <p>Kelola pembayaran dan laporan keuangan bengkel</p>
+        </div>
+
+        <div class="feature-card text-center">
+          <div class="feature-icon indigo"><i class="ri-bar-chart-line"></i></div>
+          <h4 class="text-xl font-bold mb-2">Laporan & Analisis</h4>
+          <p>Dashboard lengkap dengan statistik dan laporan</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLE -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <h3 class="text-3xl font-bold">Akses Multi Role</h3>
+        <p class="text-gray-600">Setiap pengguna memiliki akses sesuai perannya</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <div class="role-card">
+          <div class="role-icon blue"><i class="ri-admin-line"></i></div>
+          <h4 class="text-xl font-bold">Admin</h4>
+          <ul class="text-gray-600">
+            <li>• Kelola semua data pelanggan</li>
+            <li>• Manajemen teknisi</li>
+            <li>• Monitor semua servis</li>
+            <li>• Laporan keuangan</li>
+            <li>• Kelola transaksi</li>
+          </ul>
+        </div>
+
+        <div class="role-card">
+          <div class="role-icon green"><i class="ri-user-settings-line"></i></div>
+          <h4 class="text-xl font-bold">Teknisi</h4>
+          <ul class="text-gray-600">
+            <li>• Lihat pekerjaan servis</li>
+            <li>• Update status servis</li>
+            <li>• Input detail pekerjaan</li>
+            <li>• Lihat data pelanggan</li>
+            <li>• Riwayat pekerjaan</li>
+          </ul>
+        </div>
+
+        <div class="role-card">
+          <div class="role-icon purple"><i class="ri-user-line"></i></div>
+          <h4 class="text-xl font-bold">Pelanggan</h4>
+          <ul class="text-gray-600">
+            <li>• Lihat riwayat servis</li>
+            <li>• Status servis realtime</li>
+            <li>• Data kendaraan</li>
+            <li>• Riwayat transaksi</li>
+            <li>• Profil pelanggan</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h3>Siap Mengelola Bengkel Anda?</h3>
+    <p>Bergabunglah sekarang dan rasakan kemudahan manajemen bengkel modern</p>
+
+    <button class="bg-white" style="margin-right: 1rem;">Daftar Gratis</button>
+    <button class="border-white">Masuk ke Akun</button>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="max-w-7xl mx-auto px-4 footer-inner">
+
+      <div class="footer-logo">
+        <div class="footer-icon"><i class="ri-tools-line"></i></div>
+        <span>Bengkel AutoCare</span>
+      </div>
+
+      <p>© 2024 Bengkel AutoCare. Sistem Manajemen Bengkel Modern.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
